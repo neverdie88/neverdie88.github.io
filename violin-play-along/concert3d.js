@@ -1014,6 +1014,7 @@ function refreshButtons() {
 }
 
 function setConcertView(on) {
+  if (on && PA.state.sheetOnly && PA.setSheetOnlyMode) PA.setSheetOnlyMode(false);
   PA.state.concertView = on;
   canvas.classList.toggle("hidden", !on);
   bar.classList.toggle("hidden", !on);

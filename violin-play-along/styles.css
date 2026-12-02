@@ -1906,3 +1906,13 @@ button {
   background: rgba(220, 38, 38, 0.35);
   border-color: #f87171;
 }
+
+/* Sheet-Only Mode: hides Animated TAB, 3D Concert Hall & Position sidebar */
+.workspace.sheet-only #tabPanel,
+.workspace.sheet-only #mainSplitResizer {
+  display: none;
+}
+.workspace.sheet-only .sheet-panel {
+  flex: 1 1 100%;
+  max-width: 100%;
+}

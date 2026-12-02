@@ -49,6 +49,7 @@
     backingAudio: true,
     concertView: false,
     concertTab: false, // show the animated TAB beside the 3D concert view
+    sheetOnly: false, // hide Animated TAB & 3D view, show full-width Music Sheet only
     clickAudio: false,
     tabMode: "detailed", // "classic" | "detailed" | "notes"
     showSheetFingers: true,
@@ -2818,7 +2819,7 @@
     }
 
     updateSheetAndHUD(state.currentBeat);
-    if (!state.concertView || state.concertTab) renderTabHighway(state.currentBeat);
+    if (!state.sheetOnly && (!state.concertView || state.concertTab)) renderTabHighway(state.currentBeat);
     renderDancingAnimal(state.currentBeat);
     requestAnimationFrame(tick);
   }
@@ -3074,7 +3075,37 @@
   }
 
   if (dom.btnTogglePosition) {
-    dom.btnTogglePosition.addEventListener("click", () => setPositionPanelVisible(!state.showPositionPanel));
+    dom.btnTogglePosition.addEventListener("click", () => {
+      if (state.sheetOnly) setSheetOnlyMode(false);
+      setPositionPanelVisible(!state.showPositionPanel);
+    });
+  }
+
+  function setSheetOnlyMode(on) {
+    state.sheetOnly = Boolean(on);
+    if (state.sheetOnly && state.concertView) {
+      // Turn off 3D concert loop when hiding the right stage
+      const btnC = document.getElementById("btnConcertView");
+      if (btnC) btnC.click();
+    }
+    if (dom.workspace) {
+      dom.workspace.classList.toggle("sheet-only", state.sheetOnly);
+      if (state.sheetOnly) dom.workspace.classList.remove("concert-full");
+    }
+    const btnS = document.getElementById("btnSheetOnly");
+    if (btnS) btnS.classList.toggle("active", state.sheetOnly);
+    applySheetSize();
+    if (!state.sheetOnly) {
+      resizeTabCanvas();
+      renderTabHighway(state.currentBeat);
+    }
+    resizeDancerCanvas();
+    renderDancingAnimal(state.currentBeat);
+  }
+
+  const btnSheetOnlyEl = document.getElementById("btnSheetOnly");
+  if (btnSheetOnlyEl) {
+    btnSheetOnlyEl.addEventListener("click", () => setSheetOnlyMode(!state.sheetOnly));
   }
   if (dom.btnClosePosition) {
     dom.btnClosePosition.addEventListener("click", () => setPositionPanelVisible(false));
@@ -3749,6 +3780,7 @@
     isOrchestraOn: () => orchestraOn && state.backingAudio && Boolean(backing.buffer),
     setLiveOrchestra,
     isLiveOrchestraOn: () => state.orchestraAudio,
+    setSheetOnlyMode,
     relayout() {
       applySheetSize();
       resizeTabCanvas();
@@ -3770,6 +3802,7 @@
       await loadSong(initialId, true);
       const deepBeat = Number(params.get("beat"));
       if (Number.isFinite(deepBeat) && deepBeat !== 0) seekToBeat(deepBeat, false);
+      if (params.get("view") === "sheet") setSheetOnlyMode(true);
     } catch (err) {
       console.error("Failed to load song catalog:", err);
     }
