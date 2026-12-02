@@ -21,6 +21,16 @@
       "defaultBpm": 64,
       "noteCount": 50,
       "dataUrl": "songs/my-tribute-chorus/song.json"
+    },
+    {
+      "id": "perpetual-motion",
+      "title": "Perpetual Motion",
+      "composer": "S. Suzuki",
+      "badge": "Key of A · 4/4",
+      "level": "Suzuki Book 1 · Allegro",
+      "defaultBpm": 76,
+      "noteCount": 127,
+      "dataUrl": "songs/perpetual-motion/song.json"
     }
   ]
 }
