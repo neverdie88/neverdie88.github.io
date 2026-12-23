@@ -76,3 +76,10 @@
   url: /violin-play-along/
   action: Open play-along
 
+- name: StrumLive
+  category: Music
+  description: >-
+    Play guitar with a finger, mouse, or trackpad. Strum the strings, tap a
+    rhythm paddle, or follow a chord sheet with drums and bass.
+  url: /strumlive/
+  action: Play StrumLive
